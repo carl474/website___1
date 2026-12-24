@@ -1,0 +1,1 @@
+(()=>{document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");Lab.$(b.dataset.page).classList.add("active")});document.querySelectorAll("[data-print]").forEach(b=>b.onclick=Lab.print);})();

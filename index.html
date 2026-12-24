@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Дохио ба систем — Даалгаврын лаборатори</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">∿</div><div><strong>Дохио ба систем</strong><small>Даалгаврын лаборатори · 2026Н</small></div></div>
+  <div class="student">
+    <input id="studentName" placeholder="Оюутны нэр">
+    <input id="studentId" placeholder="Хувийн дугаар">
+    <input id="studentProgram" placeholder="Хөтөлбөр">
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-label">ДААЛГАВРУУД</div>
+    <button class="nav active" data-page="hw01"><span>01</span> Дохио ба функц</button>
+    <button class="nav" data-page="hw02"><span>02</span> Комплекс дохио</button>
+    <button class="nav" data-page="hw03"><span>03</span> Фурье цуваа</button>
+    <button class="nav" data-page="hw04"><span>04</span> Дууны дохио</button>
+    <button class="nav" data-page="hw05"><span>05</span> Модуляц</button>
+    <div class="side-note"><b>Орон нутгийн горим</b><p>Файл болон тооцоолол таны компьютерт боловсруулагдана. Сервер, нэвтрэх эрх, credit шаардахгүй.</p></div>
+  </aside>
+  <main class="content">
+    <section id="hw01" class="page active">
+      <div class="page-head"><div><div class="eyebrow">HOMEWORK 01</div><h1>Дохио ба функц</h1><p>Онолын хариултаа бичиж, функцийн хувиргалтыг графикаар шалгана.</p></div><button class="btn" data-print>Тайлан хэвлэх / PDF</button></div>
+      <div class="grid two">
+        <article class="panel"><h2>Онолын хариулт</h2>
+          <label>1. Дохио гэж юу вэ? Жишээ болон дохиотой төстэй ойлголтын ялгаа.</label><textarea id="hw1a" rows="7" placeholder="Хариултаа энд бичнэ үү..."></textarea>
+          <label>2. Функц гэж юу вэ? Функц ба тэгшитгэлийн ялгаа.</label><textarea id="hw1b" rows="6" placeholder="Хариултаа энд бичнэ үү..."></textarea>
+          <label>3. Функцийн хувиргалтын тайлбар</label><textarea id="hw1c" rows="5" placeholder="f(-x), -f(x), kf(x), f(x)+C, f(x-x0), f(ax) ..."></textarea>
+          <div class="controls answer-actions"><button class="btn primary" id="checkHw1Answers">Хариулт шалгаж, үнэлэх</button><button class="btn" id="clearHw1Feedback">Үнэлгээг арилгах</button></div>
+          <div id="hw1Feedback" class="answer-feedback" aria-live="polite" hidden></div>
+        </article>
+        <article class="panel"><h2>Функцийн хувиргалтын лаборатори</h2>
+          <div class="form-grid">
+            <div><label>Суурь функц</label><select id="h1func"><option value="sin">sin(x)</option><option value="cos">cos(x)</option><option value="square">x²</option><option value="abs">|x|</option><option value="saw">sin(x)+0.3sin(3x)</option></select></div>
+            <div><label>Хувиргалт</label><select id="h1transform"><option value="identity">f(x)</option><option value="mirrorx">f(-x)</option><option value="mirrorY">-f(x)</option><option value="scale">k f(x)</option><option value="shiftY">f(x)+C</option><option value="shiftX">f(x-x₀)</option><option value="compress">f(ax)</option></select></div>
+            <div><label>k / C / x₀ / a</label><input id="h1param" type="number" step="0.1" value="2"></div>
+            <div><label>x мужийн сонголт</label><select id="h1range"><option value="3.141592653589793">−π ... π</option><option value="6.283185307179586" selected>−2π ... 2π</option><option value="12.566370614359172">−4π ... 4π</option><option value="10">−10 ... 10</option><option value="20">−20 ... 20</option><option value="50">−50 ... 50</option><option value="custom">Өөрөө тохируулах</option></select></div>
+            <div id="h1customRange" class="custom-range" hidden><label>Доод хязгаар (xmin)<input id="h1xmin" type="number" step="0.1" value="-10"></label><label>Дээд хязгаар (xmax)<input id="h1xmax" type="number" step="0.1" value="10"></label></div>
+          </div>
+          <div class="formula" id="h1formula">g(x) = f(x)</div>
+          <canvas class="plot" id="h1plot" width="850" height="390"></canvas>
+          <div class="legend"><span><i class="dot blue"></i> Суурь f(x)</span><span><i class="dot orange"></i> Хувиргасан g(x)</span></div>
+          <p class="hint" id="h1explain"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hw02" class="page">
+      <div class="page-head"><div><div class="eyebrow">HOMEWORK 02</div><h1>Зургийг комплекс дохио болгох</h1><p>Зургаас контурын цэгүүдийг авч, комплекс хавтгайд хугацааны дагуу хөдөлгөнө. Fourier цуваа ашиглахгүй.</p></div><button class="btn" data-print>Тайлан хэвлэх / PDF</button></div>
+      <div class="grid two">
+        <article class="panel"><h2>1. Зургаа зураасан зураг болгох</h2>
+          <input id="imageFile" type="file" accept="image/*">
+          <div class="form-grid">
+            <div><label>Зураг боловсруулах арга</label><select id="lineMode"><option value="edges">Ирмэг илрүүлэх (зурагнаас)</option><option value="dark">Бараан зураас (line-art зураг)</option></select></div>
+            <div><label>Мэдрэмж / босго <output id="thresholdOut">90</output><input id="threshold" type="range" min="10" max="220" value="90"></label></div>
+          </div>
+          <div class="grid two">
+            <div><label>Эх зураг</label><canvas id="imageCanvas" class="plot image-canvas" width="420" height="300"></canvas></div>
+            <div><label>Зураасан зураг</label><canvas id="lineCanvas" class="plot image-canvas" width="420" height="300"></canvas></div>
+          </div>
+          <div class="controls"><label>Нарийвчлал (px)<input id="sampleStep" type="number" min="1" max="8" value="2"></label><button class="btn primary" id="extractContour">Зураас боловсруулах</button></div>
+          <p class="hint" id="imageStatus">Өөрийн зургаа оруулна. Ирмэг илрүүлэх горим нь зургийн контурыг автоматаар гаргана. Илүү сайн үр дүнд цэвэр, тод зураг ашиглаарай.</p>
+        </article>
+        <article class="panel"><h2>2. Комплекс дохио — z[n] = x[n] + j y[n]</h2>
+          <canvas id="complexCanvas" class="plot" width="600" height="360"></canvas>
+          <div class="controls"><button class="btn primary" id="playComplex">▶ Ажиллуулах</button><button class="btn" id="resetComplex">Эхлэлд</button><label>Хурд<input id="complexSpeed" type="range" min="1" max="20" value="8"></label></div>
+          <div class="stats"><div><small>Түүврийн тоо N</small><b id="complexCount">0</b></div><div><small>Одоогийн Re{z[n]}</small><b id="complexRe">—</b></div><div><small>Одоогийн Im{z[n]}</small><b id="complexIm">—</b></div></div>
+          <p class="hint">Цэг нь n = 0-ээс N−1 хүртэл дарааллаар хөдөлж, зураасан дүрсийг комплекс хавтгайд байгуулна.</p>
+        </article>
+      </div>
+      <article class="panel"><div class="panel-head"><h2>3. 3 хэмжээст комплекс дохио</h2><div class="controls"><button class="btn" id="downloadComplex">z[n] өгөгдөл CSV</button><button class="btn" id="downloadAnimation">Хөдөлгөөнт дүрс WebM</button></div></div><canvas id="signal3d" class="plot wide" width="1100" height="420"></canvas><p class="hint">Гурван тэнхлэг: Re{z[n]}, Im{z[n]}, хугацааны индекс n. Энэ нь комплекс хавтгай дахь цэгийн замыг хугацааны тэнхлэгтэй хамт харуулна.</p></article>
+    </section>
+
+    <section id="hw03" class="page">
+      <div class="page-head"><div><div class="eyebrow">HOMEWORK 03</div><h1>Комплекс дохионы Фурье цуваа</h1><p>Даалгавар 2-ын комплекс өгөгдөл эсвэл CSV файлыг ашиглана.</p></div><button class="btn" data-print>Тайлан хэвлэх / PDF</button></div>
+      <div class="panel">
+        <div class="controls"><button class="btn" id="useHw2">Даалгавар 2-ын өгөгдөл ашиглах</button><label>CSV импорт<input id="complexCsv" type="file" accept=".csv,.txt"></label><label>Гармоникийн тоо<input id="harmonics" type="number" min="1" max="100" value="12"></label><button class="btn primary" id="calculateFourier">Фурье тооцоолох</button></div>
+        <p class="hint" id="fourierStatus">Эхлээд өгөгдөл сонгоно уу. CSV баганууд: n,real,imag (эсвэл x,y).</p>
+      </div>
+      <div class="grid two">
+        <article class="panel"><h2>Эх өгөгдөл ба сэргээн байгуулалт</h2><canvas id="fourierPlot" class="plot" width="850" height="360"></canvas><div class="legend"><span><i class="dot blue"></i> Эх өгөгдөл</span><span><i class="dot orange"></i> Фурье сэргээн байгуулалт</span></div></article>
+        <article class="panel"><h2>Далайцын спектр</h2><canvas id="ampSpectrum" class="plot" width="850" height="360"></canvas><h2>Фазын спектр</h2><canvas id="phaseSpectrum" class="plot" width="850" height="260"></canvas></article>
+      </div>
+      <article class="panel"><div class="panel-head"><h2>Фурье коэффициентүүд</h2><button class="btn" id="downloadFourier">Коэффициент CSV</button></div><div class="table-wrap"><table id="coefficientTable"><thead><tr><th>k</th><th>Re(Ck)</th><th>Im(Ck)</th><th>|Ck|</th><th>Фаз (rad)</th></tr></thead><tbody><tr><td colspan="5">Одоогоор өгөгдөл алга.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section id="hw04" class="page">
+      <div class="page-head"><div><div class="eyebrow">HOMEWORK 04</div><h1>Бодит дууны дохио ба спектр</h1><p>Нэрээ таван удаа бичиж, WAV файлын хугацааны болон давтамжийн шинжийг шинжилнэ.</p></div><button class="btn" data-print>Тайлан хэвлэх / PDF</button></div>
+      <article class="panel"><h2>Дуу оруулах / бичих</h2>
+        <div class="controls"><label>WAV файл<input id="audioFile" type="file" accept="audio/wav,.wav"></label><button class="btn primary" id="recordAudio">● Бичлэг эхлүүлэх</button><button class="btn" id="stopAudio" disabled>Бичлэг зогсоох</button><label>Бичлэгийн нэр<input id="recordLabel" value="myname1"></label></div>
+        <audio id="audioPlayer" controls></audio><p class="hint" id="audioStatus">WAV файл оруулах эсвэл микрофоноор бичлэг хийнэ. Микрофон ашиглахад browser permission шаардана.</p>
+      </article>
+      <div class="grid two">
+        <article class="panel"><h2>Хугацааны домэйн</h2><canvas id="wavePlot" class="plot" width="850" height="340"></canvas><div class="stats" id="audioStats"><div><small>Түүврийн давтамж</small><b>—</b></div><div><small>RMS</small><b>—</b></div><div><small>Дундаж чадал</small><b>—</b></div><div><small>Нийт энерги</small><b>—</b></div></div></article>
+        <article class="panel"><h2>Далайцын спектр</h2><canvas id="audioSpectrum" class="plot" width="850" height="340"></canvas><h2>Фазын спектр</h2><canvas id="audioPhase" class="plot" width="850" height="220"></canvas></article>
+      </div>
+      <article class="panel"><div class="panel-head"><h2>5 бичлэгийн тус тусын график</h2><span class="hint">Бичлэг бүр өөрийн жижиг цонхонд харагдана.</span></div><div id="audioMiniWindows" class="audio-mini-grid"><p class="hint">Одоогоор бичлэг оруулаагүй байна. WAV файлуудаа нэг нэгээр нь оруулна уу.</p></div></article>
+      <article class="panel"><div class="panel-head"><h2>Оруулсан бичлэгүүд</h2><button class="btn" id="downloadAudioCsv">Одоогийн бичлэгийн CSV</button></div><div class="table-wrap"><table id="audioTable"><thead><tr><th>Нэр</th><th>Fs (Hz)</th><th>Samples</th><th>RMS</th><th>Power</th><th>Energy</th><th>Үйлдэл</th></tr></thead><tbody></tbody></table></div><p class="hint">Давтан хэлсэн бичлэгүүдийг нэг нэгээр нь оруулж харьцуулна. Нийт энерги нь дискрет тооцооллоор Σx[n]²/Fs байна.</p></article>
+    </section>
+
+    <section id="hw05" class="page">
+      <div class="page-head"><div><div class="eyebrow">HOMEWORK 05</div><h1>Давтамжийн хувиргалт ба модуляц</h1><p>Комплекс болон бодит модуляцын хугацааны ба давтамжийн домэйныг харьцуулна.</p></div><button class="btn" data-print>Тайлан хэвлэх / PDF</button></div>
+      <article class="panel">
+        <div class="form-grid">
+          <div><label>Жишээ дохио</label><select id="modSignal"><option value="gauss">Гаусс импульс</option><option value="rect">Тэгш өнцөгт импульс</option><option value="cos">Косинус</option></select></div>
+          <div><label>Модуляцын давтамж f₀ (Hz)</label><input id="modFreq" type="number" min="0.1" max="20" step="0.1" value="3"></div>
+          <div><label>Хоцролт t₀ (s)</label><input id="modDelay" type="number" step="0.1" value="0.5"></div>
+          <div><label>Төрөл</label><select id="modType"><option value="complex">Комплекс модуляц</option><option value="real">Бодит модуляц</option></select></div>
+        </div>
+        <button class="btn primary" id="updateMod">График шинэчлэх</button>
+      </article>
+      <div class="grid two">
+        <article class="panel"><h2>Хугацааны домэйн</h2><canvas id="modTime" class="plot" width="850" height="350"></canvas><div class="formula" id="modFormula"></div></article>
+        <article class="panel"><h2>Давтамжийн домэйн</h2><canvas id="modFreqPlot" class="plot" width="850" height="350"></canvas><p class="hint" id="modExplain"></p></article>
+      </div>
+      <article class="panel"><h2>Онолын тайлбар</h2>
+        <div class="theory"><b>1. Хувилах үйлдэл (replication operation)</b><p>Хугацааны домэйнд cos(2πf₀t)-ээр үржүүлэхэд давтамжийн домэйнд спектр ±f₀ орчимд шилжсэн хоёр хуулбар үүснэ. Комплекс экспоненциал e<sup>j2πf₀t</sup>-ээр үржүүлэхэд спектр бүхэлдээ +f₀-ээр шилжинэ.</p>
+        <b>2. Хоцролтын теорем (delay theorem)</b><p>x(t−t₀) ↔ X(f)e<sup>−j2πft₀</sup>. Хугацаанд t₀-ээр хойшлуулах нь спектрийн далайцыг өөрчлөхгүй, фазад −2πft₀ нэмнэ.</p>
+        <b>3. Хослох теорем (duality theorem)</b><p>Хэрэв x(t) ↔ X(f) бол X(t) ↔ x(−f) (Фурье хувиргалтын тодорхойлолтоос хамаарах масштабын коэффициентийг анхаарна). Хугацаа ба давтамжийн домэйны үүрэг солигдоно.</p></div>
+      </article>
+    </section>
+    <footer>© Дохио ба систем — Орон нутгийн сургалтын хэрэгсэл. Тооцооллын үр дүнг эх өгөгдөлтэйгээ тулгаж шалгана уу.</footer>
+  </main>
+</div>
+<script src="js/utils.js"></script><script src="js/hw01.js"></script><script src="js/hw02.js"></script><script src="js/hw03.js"></script><script src="js/hw04.js"></script><script src="js/hw05.js"></script><script src="js/main.js"></script>
+</body></html>
